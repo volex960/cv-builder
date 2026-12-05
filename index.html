@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولد السيرة الذاتية — عربي، جاهز للطباعة</title>
+<meta name="description" content="اكتب بياناتك وشوف السيرة الذاتية بتتبني قدامك، وبعدين اطبعها أو احفظها PDF. مجاني، من غير تسجيل، وبياناتك بتفضل على جهازك.">
+<style>
+:root{--ink:#14110f;--ink2:#40372f;--muted:#7b7168;--line:#e7ded3;--bg:#fbf8f4;--card:#fff;--accent:#0f6b4f;--accent2:#0b4f3b;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .in{max-width:1180px;margin:auto;padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-style:normal}
+.btn{border:1.5px solid transparent;background:var(--accent);color:#fff;border-radius:999px;padding:.62rem 1.15rem;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:.42rem .85rem;font-size:.85rem}
+.layout{max-width:1180px;margin:auto;padding:1.2rem 1rem 3rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.2rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.panel h2{margin:0 0 .8rem;font-size:1.05rem}
+label.f{display:block;margin-bottom:.7rem}
+label.f span{display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem;color:var(--ink2)}
+input,textarea{width:100%;padding:.6rem .75rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:74px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.sect{border-top:1px dashed var(--line);margin-top:.9rem;padding-top:.9rem}
+.sect h3{margin:0 0 .6rem;font-size:.9rem;color:var(--accent2)}
+.mini{font-size:.78rem;color:var(--muted)}
+#cv{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;min-height:600px}
+#cv h1{margin:0;font-size:1.6rem}
+#cv .role{color:var(--accent);font-weight:700;margin:.15rem 0 .4rem}
+#cv .meta{font-size:.85rem;color:var(--muted);display:flex;gap:.8rem;flex-wrap:wrap}
+#cv h2{font-size:.95rem;margin:1.2rem 0 .5rem;padding-bottom:.25rem;border-bottom:2px solid var(--accent);display:inline-block}
+#cv p{margin:.25rem 0;font-size:.9rem}
+#cv ul{margin:.3rem 0;padding-inline-start:1.1rem;font-size:.9rem}
+#cv .job{margin-bottom:.7rem}
+#cv .job b{font-size:.92rem}
+#cv .job .when{font-size:.78rem;color:var(--muted)}
+.empty{color:var(--muted);font-size:.85rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#cv{min-height:0}}
+@media print{
+  header.top,.panel,.hint{display:none!important}
+  body{background:#fff}
+  .layout{display:block;padding:0;max-width:none}
+  #cv{border:0;border-radius:0;padding:0}
+  @page{margin:14mm}
+}
+.ad-slot{display:none}.ad-slot.on{display:block;width:100%;max-width:420px;overflow:hidden;margin:14px auto;min-height:60px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><i>س</i> <span data-cms="title">مولد السيرة الذاتية</span></div>
+  <div style="display:flex;gap:.5rem">
+    <button class="btn ghost sm" id="clear">مسح</button>
+    <button class="btn sm" id="print">طباعة / حفظ PDF</button>
+  </div>
+</div></header>
+<div class="ad-slot" data-slot="top"></div>
+
+<div class="ad-slot" data-slot="mid"></div>
+<div class="layout">
+  <form class="panel" id="form" autocomplete="off">
+    <h2>بياناتك</h2>
+    <div class="row2">
+      <label class="f"><span>الاسم</span><input name="name" placeholder="محمد أحمد علي"></label>
+      <label class="f"><span>المسمى الوظيفي</span><input name="role" placeholder="محاسب خبرة 5 سنين"></label>
+    </div>
+    <div class="row2">
+      <label class="f"><span>التليفون</span><input name="phone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <label class="f"><span>الإيميل</span><input name="email" inputmode="email" placeholder="name@mail.com"></label>
+    </div>
+    <div class="row2">
+      <label class="f"><span>المدينة</span><input name="city" placeholder="القاهرة"></label>
+      <label class="f"><span>لينك (LinkedIn أو موقع)</span><input name="link" placeholder="linkedin.com/in/..."></label>
+    </div>
+
+    <div class="sect">
+      <h3>نبذة قصيرة</h3>
+      <textarea name="summary" placeholder="3 سطور عن خبرتك وأقوى حاجة بتعملها."></textarea>
+    </div>
+
+    <div class="sect">
+      <h3>الخبرة</h3>
+      <label class="f"><span>الوظيفة</span><input name="jobTitle" placeholder="محاسب أول — شركة النيل"></label>
+      <div class="row2">
+        <label class="f"><span>من</span><input name="jobFrom" placeholder="2021"></label>
+        <label class="f"><span>لـ</span><input name="jobTo" placeholder="الآن"></label>
+      </div>
+      <label class="f"><span>أهم 3 مهام أو إنجازات (كل واحدة في سطر)</span><textarea name="jobBullets" placeholder="قفلت حسابات 3 شركات شهريًا&#10;قللت وقت التقفيل من 9 أيام لـ 4"></textarea></label>
+    </div>
+
+    <div class="sect">
+      <h3>التعليم</h3>
+      <div class="row2">
+        <label class="f"><span>المؤهل</span><input name="edu" placeholder="بكالوريوس تجارة — جامعة القاهرة"></label>
+        <label class="f"><span>سنة التخرج</span><input name="eduYear" placeholder="2017"></label>
+      </div>
+    </div>
+
+    <div class="sect">
+      <h3>المهارات</h3>
+      <label class="f"><span>اكتب المهارات بينهم فاصلة</span><input name="skills" placeholder="Excel متقدم, QuickBooks, تحليل مالي, تقارير"></label>
+    </div>
+
+    <div class="sect">
+      <h3>اللغات</h3>
+      <label class="f"><span>اللغات ومستواها</span><input name="langs" placeholder="عربي — لغة أم, إنجليزي — جيد جدًا"></label>
+    </div>
+    <p class="mini">كل حاجة بتتحفظ في المتصفح بتاعك بس. مفيش سيرفر ومفيش تسجيل.</p>
+  </form>
+
+  <div>
+    <div id="cv"></div>
+    <p class="hint mini" style="margin-top:.6rem" data-cms="note">نصيحة: خلي السيرة في صفحة واحدة. لو زادت، اقلل سطور الخبرة قبل ما تصغر الخط.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var cv = document.getElementById('cv');
+  var KEY = 'cv-builder-ar-v1';
+  var fields = ['name','role','phone','email','city','link','summary','jobTitle','jobFrom','jobTo','jobBullets','edu','eduYear','skills','langs'];
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function list(text) {
+    return String(text || '').split(/[\n,،]/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function render(data) {
+    var out = '';
+    var name = esc(data.name) || 'اسمك هنا';
+    out += '<h1>' + name + '</h1>';
+    if (data.role) out += '<div class="role">' + esc(data.role) + '</div>';
+    var meta = [data.phone, data.email, data.city, data.link].filter(Boolean).map(esc);
+    if (meta.length) out += '<div class="meta">' + meta.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>';
+
+    if (data.summary) out += '<h2>نبذة</h2><p>' + esc(data.summary).replace(/\n/g, '<br>') + '</p>';
+
+    if (data.jobTitle || data.jobBullets) {
+      out += '<h2>الخبرة</h2><div class="job"><b>' + esc(data.jobTitle || '') + '</b>';
+      var when = [data.jobFrom, data.jobTo].filter(Boolean).map(esc).join(' — ');
+      if (when) out += ' <span class="when">(' + when + ')</span>';
+      var bullets = String(data.jobBullets || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (bullets.length) out += '<ul>' + bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
+      out += '</div>';
+    }
+
+    if (data.edu) {
+      out += '<h2>التعليم</h2><p>' + esc(data.edu) + (data.eduYear ? ' — ' + esc(data.eduYear) : '') + '</p>';
+    }
+
+    var skills = list(data.skills);
+    if (skills.length) out += '<h2>المهارات</h2><p>' + skills.map(esc).join(' · ') + '</p>';
+
+    var langs = list(data.langs);
+    if (langs.length) out += '<h2>اللغات</h2><p>' + langs.map(esc).join(' · ') + '</p>';
+
+    if (!data.name && !data.role && !data.summary && !data.jobTitle) {
+      out += '<p class="empty">ابدأ تكتب في الفورم على اليمين، والسيرة بتتبني هنا لحظة بلحظة.</p>';
+    }
+    cv.innerHTML = out;
+  }
+
+  function read() {
+    var data = {};
+    fields.forEach(function (k) {
+      var el = form.elements[k];
+      data[k] = el ? el.value : '';
+    });
+    return data;
+  }
+
+  function save(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return {};
+      return JSON.parse(raw) || {};
+    } catch (e) { return {}; }
+  }
+
+  var stored = load();
+  fields.forEach(function (k) {
+    if (stored[k] && form.elements[k]) form.elements[k].value = stored[k];
+  });
+  render(read());
+
+  form.addEventListener('input', function () {
+    var data = read();
+    render(data);
+    save(data);
+  });
+
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!confirm('تمسح كل البيانات؟')) return;
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render({});
+  });
+})();
+</script>
+<div class="ad-slot" data-slot="bottom"></div>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
